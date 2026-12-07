@@ -11,6 +11,6 @@ html.intro-lock #intro .il i{opacity:0}
 #intro .il i{position:absolute;inset:0;background:var(--intrologo) center/contain no-repeat}
 @keyframes introGone{to{visibility:hidden;pointer-events:none}}
 @keyframes heroIn{from{opacity:0;transform:translateY(26px)}}
-html.introdone .hero .wrap>div:first-child{animation:heroIn .9s .1s both}
-html.introdone .hero .stage{animation:heroIn .9s .3s both}
+html.introdone .bc-wrap{animation:heroIn .9s .1s both}
+html.introdone .hero.bc .cta,html.introdone .hero.bc .trust{animation:heroIn .9s .35s both}
 @media(prefers-reduced-motion:reduce){#intro{display:none}}
