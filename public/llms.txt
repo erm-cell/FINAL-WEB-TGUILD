@@ -1,6 +1,6 @@
-# [t]guild
+# [T]Guild
 
-> [t]guild is a web design business. We build friendly, mobile-friendly websites for businesses (GuildPack) and personal branding portfolio websites for freelancers and creators (PersonalGuild). Slogan: "Tech made simple. Business made bigger."
+> [T]Guild is a web design business. We build friendly, mobile-friendly websites for businesses (GuildPack) and personal branding portfolio websites for freelancers and creators (PersonalGuild). Slogan: "Tech made simple. Business made bigger."
 
 Contact: cs@tguild.tech | WhatsApp Business +62 831-7761-0112
 LinkedIn: https://www.linkedin.com/company/t-guild/
