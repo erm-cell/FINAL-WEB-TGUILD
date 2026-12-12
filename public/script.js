@@ -15,7 +15,7 @@ const T = {
     send: "Send my request",
     fail: "Sorry, that didn’t send.",
     waLink: "Message us on WhatsApp instead",
-    hi: (n, t, p, c) => `Hi [T]Guild! I'm ${n}. I'm interested in: ${t}, ${p}. You can reach me at ${c}.`,
+    hi: (n, t, p, c) => `Hi [t]guild! I'm ${n}. I'm interested in: ${t}, ${p}. You can reach me at ${c}.`,
     chip: p => `We’ll quote: ${p}`,
     newsBad: "Please enter a valid email address.",
     newsOk: "You’re subscribed. Welcome!",
@@ -28,7 +28,7 @@ const T = {
     send: "Kirim permintaan",
     fail: "Maaf, permintaan belum terkirim.",
     waLink: "Hubungi kami lewat WhatsApp",
-    hi: (n, t, p, c) => `Halo [T]Guild! Saya ${n}. Saya tertarik dengan: ${t}, ${p}. Anda bisa menghubungi saya di ${c}.`,
+    hi: (n, t, p, c) => `Halo [t]guild! Saya ${n}. Saya tertarik dengan: ${t}, ${p}. Anda bisa menghubungi saya di ${c}.`,
     chip: p => `Kami akan menawarkan: ${p}`,
     newsBad: "Mohon masukkan alamat email yang valid.",
     newsOk: "Anda sudah berlangganan. Selamat datang!",
@@ -53,19 +53,21 @@ async function post(url, data) {
   if (!f) return;
   const PK = {
     business: { small: "GuildPack 1", medium: "GuildPack 2", large: "GuildPack 3" },
-    personal: { small: "PersonalGuild Beginner", medium: "PersonalGuild Intermediate", large: "PersonalGuild Advanced" }
+    personal: { small: "PersonalGuild Beginner", medium: "PersonalGuild Intermediate", large: "PersonalGuild Advanced" },
+    org: { small: "OrgGuild Original", medium: "OrgGuild Renewal", large: "OrgGuild Renewal Premium" }
   };
-  const TN = { business: "Business website", personal: "Personal portfolio", unsure: "Not sure yet" };
+  const TN = { business: "Business website", personal: "Personal portfolio", org: "School or university organisation", unsure: "Not sure yet" };
   const SZ = { small: "Small", medium: "Medium", large: "Large" };
   const st = { type: "", size: "" };
   let step = 1;
   const sets = f.querySelectorAll(".qs"), dots = f.querySelectorAll(".qdots i"), stepEl = f.querySelector(".qstep"), chip = f.querySelector(".qchip"), msg = document.getElementById("formMsg");
   const stepText = stepEl.dataset.t;
 
-  const pack = () => (PK[st.type === "personal" ? "personal" : "business"] || {})[st.size] || "";
+  const pack = () => (PK[PK[st.type] ? st.type : "business"] || {})[st.size] || "";
 
   function labels() {
-    const k = st.type === "personal" ? "p" : "b";
+    const k = { personal: "p", org: "o" }[st.type] || "b";
+    const lg = f.querySelectorAll(".qs legend")[1]; if (lg) lg.textContent = st.type === "org" ? lg.dataset.o : lg.dataset.b;
     f.querySelectorAll('.qo[data-k="size"]').forEach(b => { b.textContent = b.dataset[k]; });
   }
   function mark(k, v) {
@@ -98,8 +100,8 @@ async function post(url, data) {
   // "Choose GuildPack X" buttons in the pricing section pre-fill steps 1 and 2
   document.querySelectorAll("[data-plan]").forEach(b => b.addEventListener("click", () => {
     const p = b.dataset.plan;
-    st.type = /^Personal/.test(p) ? "personal" : "business";
-    st.size = /Beginner|1$/.test(p) ? "small" : /Intermediate|2$/.test(p) ? "medium" : "large";
+    st.type = /^Org/.test(p) ? "org" : /^Personal/.test(p) ? "personal" : "business";
+    st.size = /^Org/.test(p) ? (/Premium/.test(p) ? "large" : /Renewal/.test(p) ? "medium" : "small") : /Beginner|1$/.test(p) ? "small" : /Intermediate|2$/.test(p) ? "medium" : "large";
     mark("type", st.type); labels(); mark("size", st.size);
     go(3, false);
   }));
