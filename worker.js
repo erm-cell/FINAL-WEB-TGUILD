@@ -10,9 +10,9 @@
 //   FROM_EMAIL               a sender you verified in Brevo
 //   BREVO_LIST_ID  (optional) numeric id of your newsletter list in Brevo
 
-const TYPES = ["Business website", "Personal portfolio", "Not sure yet"];
+const TYPES = ["Business website", "Personal portfolio", "School or university organisation", "Not sure yet"];
 const SIZES = ["Small", "Medium", "Large"];
-const PACKS = ["GuildPack 1", "GuildPack 2", "GuildPack 3", "PersonalGuild Beginner", "PersonalGuild Intermediate", "PersonalGuild Advanced"];
+const PACKS = ["GuildPack 1", "GuildPack 2", "GuildPack 3", "PersonalGuild Beginner", "PersonalGuild Intermediate", "PersonalGuild Advanced", "OrgGuild Original", "OrgGuild Renewal", "OrgGuild Renewal Premium"];
 
 export default {
   async fetch(request, env) {
@@ -63,7 +63,7 @@ async function notify(env, subject, rows, replyTo) {
   const html = '<table cellpadding="6" style="font-family:Arial,sans-serif;font-size:15px">' +
     rows.map(r => "<tr><td><b>" + esc(r[0]) + "</b></td><td>" + esc(r[1]) + "</td></tr>").join("") + "</table>";
   const text = rows.map(r => r[0] + ": " + r[1]).join("\n");
-  const body = { sender: { name: "[T]Guild website", email: env.FROM_EMAIL }, to: [{ email: env.TO_EMAIL }], subject, htmlContent: html, textContent: text };
+  const body = { sender: { name: "[t]guild website", email: env.FROM_EMAIL }, to: [{ email: env.TO_EMAIL }], subject, htmlContent: html, textContent: text };
   if (replyTo) body.replyTo = { email: replyTo };
   return brevo(env, "/smtp/email", body);
 }
