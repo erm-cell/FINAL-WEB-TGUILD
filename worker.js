@@ -63,7 +63,7 @@ async function notify(env, subject, rows, replyTo) {
   const html = '<table cellpadding="6" style="font-family:Arial,sans-serif;font-size:15px">' +
     rows.map(r => "<tr><td><b>" + esc(r[0]) + "</b></td><td>" + esc(r[1]) + "</td></tr>").join("") + "</table>";
   const text = rows.map(r => r[0] + ": " + r[1]).join("\n");
-  const body = { sender: { name: "[t]guild website", email: env.FROM_EMAIL }, to: [{ email: env.TO_EMAIL }], subject, htmlContent: html, textContent: text };
+  const body = { sender: { name: "[T]Guild website", email: env.FROM_EMAIL }, to: [{ email: env.TO_EMAIL }], subject, htmlContent: html, textContent: text };
   if (replyTo) body.replyTo = { email: replyTo };
   return brevo(env, "/smtp/email", body);
 }
